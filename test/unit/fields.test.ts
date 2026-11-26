@@ -42,7 +42,7 @@ describe("saved details ({{key}})", () => {
   });
 
   it("keeps placeholder links through the form → document conversion", () => {
-    const doc = resumeToDoc("classic", "A4", { basics: { fullName: "A", links: [{ url: "{{github}}" }] }, sections: [] });
+    const doc = resumeToDoc("standard", "A4", { basics: { fullName: "A", links: [{ url: "{{github}}" }] }, sections: [] });
     const result = readDoc(doc, "STRICT", new DocPresets().stylesById());
     expect(result.errors).toEqual([]);
     expect(JSON.stringify(doc)).toContain('"href":"{{github}}"');

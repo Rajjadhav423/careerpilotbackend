@@ -12,7 +12,7 @@ import { attachment, invalidDocument } from "../docengine/engine.js";
 import { RESOURCES_DIR } from "../docengine/fonts.js";
 import type { PageSize } from "../docengine/model.js";
 import type { RenderedPdf } from "../docengine/pdf.js";
-import type { Preset } from "../docengine/presets.js";
+import { LEGACY_PRESETS, type Preset } from "../docengine/presets.js";
 import type { DriveService } from "../drive/drive.js";
 import { fillFields, type UserFieldService } from "../users/fields.js";
 import { ApiError, fieldErrors, validationError } from "../http/errors.js";
@@ -34,7 +34,7 @@ import { resumeToDoc } from "./resume-to-doc.js";
 export const MAX_RESUMES_PER_USER = 50;
 export const MAX_SAVED_VERSIONS = 30;
 export const MAX_OPEN_PROPOSALS = 20;
-export const DEFAULT_TEMPLATE = "classic";
+export const DEFAULT_TEMPLATE = "standard";
 
 export const VERSION_SOURCES = ["EDITOR", "IMPORT", "AI", "RESTORE"] as const;
 export type VersionSource = (typeof VERSION_SOURCES)[number];
@@ -167,7 +167,8 @@ export class ResumeDocuments {
   }
 
   template(id: string | null | undefined): Preset {
-    const preset = this.engine.presets().find((p) => p.id === (id ?? DEFAULT_TEMPLATE));
+    const wanted = id == null ? DEFAULT_TEMPLATE : LEGACY_PRESETS[id] ?? id;
+    const preset = this.engine.presets().find((p) => p.id === wanted);
     if (!preset) throw new ApiError(400, "UNKNOWN_TEMPLATE", "That resume template doesn't exist.");
     return preset;
   }
@@ -187,9 +188,7 @@ export class ResumeDocuments {
   toForm(document: unknown) {
     const result = this.engine.read(document, "LENIENT");
     if (!result.doc) throw invalidDocument(result.errors);
-    const preset = result.doc.preset && this.engine.presets().some((p) => p.id === result.doc!.preset)
-      ? result.doc.preset : DEFAULT_TEMPLATE;
-    return { templateId: preset, pageSize: result.doc.page.size, data: docToResume(result.doc) };
+    return { templateId: this.template(result.doc.preset).id, pageSize: result.doc.page.size, data: docToResume(result.doc) };
   }
 
   renderHtml(templateId: string | null | undefined, size: PageSize | null | undefined, data: unknown, base?: unknown): string {
@@ -370,7 +369,7 @@ export class ResumeService {
         `This resume has ${MAX_OPEN_PROPOSALS} suggestions waiting. Accept or discard some first.`);
     }
     const source: VersionSource = request.source === "AI" || request.source === "IMPORT" ? request.source : "IMPORT";
-    const template = request.templateId == null ? resume.templateId : this.documents.template(request.templateId).id;
+    const template = this.documents.template(request.templateId ?? resume.templateId).id;
     const size = request.pageSize ?? resume.pageSize;
     const label = request.label?.trim() ? request.label.trim() : source === "AI" ? "AI suggestion" : "Imported JSON";
     if (request.data == null && (request.document === undefined || request.document === null)) {

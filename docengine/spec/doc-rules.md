@@ -17,7 +17,7 @@ tags, attributes and styles a document may use. Every document is checked agains
 {
   "schemaVersion": 3,
   "document": "resume",
-  "preset": "classic",
+  "preset": "standard",
   "meta": { "title": "Alex Morgan — Resume", "author": "Alex Morgan", "language": "en" },
   "page": { "size": "A4", "margin": "15mm 16mm", "maxPages": 1, "pageNumbers": true },
   "styles": { "h2": { "text-transform": "uppercase" } },
@@ -29,7 +29,7 @@ tags, attributes and styles a document may use. Every document is checked agains
 |---|---|---|
 | `schemaVersion` | yes | Always `3`. |
 | `document` | yes | `"resume"` or `"coverLetter"`. |
-| `preset` | no | A ready-made style set: `"classic"` or `"modern"`. Its styles apply first; your `styles` override them. |
+| `preset` | no | A ready-made style set: `"standard"` (Jake's Resume), `"fresher"`, `"awesome"` or `"blue"`, all single column and ATS-friendly. The retired `"classic"` and `"modern"` are still accepted and render as `"standard"`. Its styles apply first; your `styles` override them. |
 | `meta` | no | `title` (≤200), `author` (≤100), `subject` (≤200), `language` (e.g. `"en"`, `"en-IN"`; default `"en"`). Written into the PDF properties. |
 | `page` | no | Paper settings (§2). |
 | `styles` | no | Global CSS rules (§3). |
@@ -293,7 +293,7 @@ Every document is checked against all of these rules before it becomes a PDF.
 {
   "schemaVersion": 3,
   "document": "resume",
-  "preset": "classic",
+  "preset": "standard",
   "meta": { "title": "Alex Morgan — Resume", "author": "Alex Morgan", "language": "en" },
   "page": { "size": "A4", "margin": "14mm 16mm", "maxPages": 1 },
   "styles": {
@@ -355,7 +355,7 @@ Use the same document format with `"document": "coverLetter"`. Example:
 {
   "schemaVersion": 3,
   "document": "coverLetter",
-  "preset": "classic",
+  "preset": "standard",
   "meta": { "title": "Alex Morgan — Cover letter", "author": "Alex Morgan" },
   "page": { "maxPages": 1, "pageNumbers": false },
   "sections": [

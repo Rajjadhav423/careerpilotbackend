@@ -6,12 +6,15 @@ import type { StyleMap } from "./model.js";
 import { readDoc, type PresetStyles } from "./reader.js";
 
 /*
- * Ready-made style sets a document can start from ("preset": "classic"). Each is a JSON file in docengine/presets/
+ * Ready-made style sets a document can start from ("preset": "standard"). Each is a JSON file in docengine/presets/
  * with id, name, description and styles; the styles follow exactly the same rules as a document's own and are
  * validated at startup. To add one: create the file and list its id in PRESET_IDS.
  */
 
-const PRESET_IDS = ["classic", "modern"];
+const PRESET_IDS = ["standard", "fresher", "awesome", "blue"];
+
+/** Retired presets still named by saved resumes and documents; they render with the preset they map to. */
+export const LEGACY_PRESETS: Record<string, string> = { classic: "standard", modern: "standard" };
 
 export type Preset = { id: string; name: string; description: string; styles: Record<string, StyleMap> };
 
@@ -27,12 +30,14 @@ export class DocPresets {
   }
 
   find(id: string | null | undefined): Preset | null {
-    return id == null ? null : this.presets.get(id) ?? null;
+    return id == null ? null : this.presets.get(LEGACY_PRESETS[id] ?? id) ?? null;
   }
 
   /** Preset id → styles, for the reader. */
   stylesById(): PresetStyles {
-    return Object.fromEntries([...this.presets].map(([id, preset]) => [id, preset.styles]));
+    const styles: PresetStyles = Object.fromEntries([...this.presets].map(([id, preset]) => [id, preset.styles]));
+    for (const [old, current] of Object.entries(LEGACY_PRESETS)) if (styles[current]) styles[old] = styles[current];
+    return styles;
   }
 }
 

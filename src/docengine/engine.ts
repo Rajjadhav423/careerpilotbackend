@@ -32,7 +32,7 @@ export class DocEngine {
   warmUp() {
     const start = Date.now();
     const doc = this.require({
-      schemaVersion: 3, document: "resume", preset: "classic",
+      schemaVersion: 3, document: "resume", preset: "standard",
       sections: [{ id: "s", nodes: [{ tag: "h1", text: "Warm-up" }, { tag: "p", html: "<b>Bold</b> <i>italic</i> text" }] }],
     }, "STRICT");
     this.toPdf(doc)

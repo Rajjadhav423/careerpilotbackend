@@ -332,7 +332,7 @@ describe.skipIf(!TEST_DATABASE_URL)("API with PostgreSQL", () => {
     it("saves, lists, updates and deletes resumes", async () => {
       const created = await save({ pageSize: "LETTER" });
       expect(created.status).toBe(201);
-      expect(created.body).toMatchObject({ title: "Main", templateId: "classic", pageSize: "LETTER", document: null });
+      expect(created.body).toMatchObject({ title: "Main", templateId: "standard", pageSize: "LETTER", document: null });
       expect(created.body.data.sections[1].entries[0].id).toBe("cred");
 
       const list = await api().get("/api/v1/resumes").set(auth());
@@ -340,8 +340,8 @@ describe.skipIf(!TEST_DATABASE_URL)("API with PostgreSQL", () => {
 
       const data = validResume();
       data.basics.fullName = "Priya S.";
-      const updated = await api().put(`/api/v1/resumes/${created.body.id}`).set(auth()).send({ title: "Main v2", templateId: "modern", data });
-      expect(updated.body).toMatchObject({ title: "Main v2", templateId: "modern", pageSize: "A4" });
+      const updated = await api().put(`/api/v1/resumes/${created.body.id}`).set(auth()).send({ title: "Main v2", templateId: "standard", data });
+      expect(updated.body).toMatchObject({ title: "Main v2", templateId: "standard", pageSize: "A4" });
       expect(updated.body.data.basics.fullName).toBe("Priya S.");
 
       expect((await api().get(`/api/v1/resumes/${created.body.id}`).set(auth("other"))).status).toBe(404);
@@ -376,7 +376,7 @@ describe.skipIf(!TEST_DATABASE_URL)("API with PostgreSQL", () => {
       const document = (await api().post("/api/v1/resumes/document").set(auth()).send({ data: validResume() })).body;
       const created = await save({ document });
       expect(created.status).toBe(201);
-      expect(created.body.document).toMatchObject({ schemaVersion: 3, preset: "classic" });
+      expect(created.body.document).toMatchObject({ schemaVersion: 3, preset: "standard" });
       const invalid = await save({ document: { schemaVersion: 3, document: "resume", sections: [{ id: "a", nodes: [{ tag: "img" }] }] } });
       expect(invalid.body.code).toBe("DOCUMENT_INVALID");
     });

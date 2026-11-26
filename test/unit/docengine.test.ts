@@ -182,9 +182,17 @@ describe("writer", () => {
 describe("presets", () => {
   it("loads and validates the bundled presets", () => {
     const presets = new DocPresets();
-    expect(presets.all().map((p) => p.id)).toEqual(["classic", "modern"]);
-    expect(Object.keys(presets.find("classic")!.styles).length).toBeGreaterThan(0);
+    expect(presets.all().map((p) => p.id)).toEqual(["standard", "fresher", "awesome", "blue"]);
+    expect(Object.keys(presets.find("standard")!.styles).length).toBeGreaterThan(0);
     expect(presets.find("nope")).toBeNull();
+  });
+
+  it("renders the retired classic and modern presets as standard", () => {
+    const presets = new DocPresets();
+    expect(presets.find("classic")).toBe(presets.find("standard"));
+    expect(presets.find("modern")).toBe(presets.find("standard"));
+    const legacy = { schemaVersion: 3, document: "resume", preset: "modern", sections: [{ id: "s", nodes: [{ tag: "p", class: "summary", text: "Hi" }] }] };
+    expect(readDoc(legacy, "STRICT", presets.stylesById()).errors).toEqual([]);
   });
 });
 

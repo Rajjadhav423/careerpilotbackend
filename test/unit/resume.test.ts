@@ -119,7 +119,7 @@ describe("resume to document", () => {
 
   it("produces a document that passes the strict document rules", () => {
     const presets = new DocPresets();
-    const doc = resumeToDoc("classic", "A4", validResume());
+    const doc = resumeToDoc("standard", "A4", validResume());
     const result = readDoc(doc, "STRICT", presets.stylesById());
     expect(result.errors).toEqual([]);
     const sections = result.doc!.sections.map((s) => s.id);
@@ -131,7 +131,7 @@ describe("resume to document", () => {
   it("skips hidden and empty sections and writes margins", () => {
     const data = { ...validResume(), layout: { marginTop: 10, marginLeft: 12.25 } };
     data.sections[0] = { ...data.sections[0]!, visible: false } as never;
-    const doc = resumeToDoc("modern", "LETTER", data) as { page: Record<string, unknown>; sections: { id: string }[] };
+    const doc = resumeToDoc("standard", "LETTER", data) as { page: Record<string, unknown>; sections: { id: string }[] };
     expect(doc.page).toEqual({ size: "LETTER", margin: "10mm 16mm 16mm 12.3mm" });
     expect(doc.sections.map((s) => s.id)).not.toContain("summary");
   });
@@ -169,10 +169,10 @@ describe("diffs", () => {
 
   it("describes document changes", () => {
     const before = { schemaVersion: 3, sections: [{ id: "a", title: "About", nodes: [{ tag: "p", text: "Hello" }] }] };
-    const after = { schemaVersion: 3, preset: "modern",
+    const after = { schemaVersion: 3, preset: "standard",
       sections: [{ id: "a", title: "About", nodes: [{ tag: "p", html: "Hello <b>world</b>" }] }] };
     expect(docDiff(before, after)).toEqual([
-      { kind: "CHANGED", where: "Document", field: "preset", before: null, after: "modern" },
+      { kind: "CHANGED", where: "Document", field: "preset", before: null, after: "standard" },
       { kind: "CHANGED", where: "About › Hello world", field: "text", before: "Hello", after: "Hello world" },
     ]);
   });

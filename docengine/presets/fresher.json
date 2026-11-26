@@ -1,0 +1,113 @@
+{
+  "id": "fresher",
+  "name": "Student & Fresher",
+  "description": "For students and new graduates: education first, coursework, projects, internship, extracurriculars and certifications. Green headings over a blue rule.",
+  "styles": {
+    "body": {
+      "font-family": "Source Serif 4",
+      "font-size": "10pt",
+      "line-height": "1.25",
+      "color": "#2e2e2e"
+    },
+    "a": {
+      "color": "#1f2328",
+      "text-decoration": "underline"
+    },
+    ".header": {
+      "text-align": "center"
+    },
+    ".name": {
+      "font-size": "26pt",
+      "font-weight": "700",
+      "text-transform": "uppercase",
+      "color": "#130810"
+    },
+    ".headline": {
+      "margin-top": "2pt",
+      "font-size": "10pt",
+      "font-weight": "400"
+    },
+    ".contact": {
+      "margin-top": "4pt",
+      "font-size": "9.5pt"
+    },
+    ".contact-link": {
+      "text-decoration": "underline"
+    },
+    ".sep": {
+      "color": "#44474f"
+    },
+    ".section": {
+      "margin-top": "8pt"
+    },
+    ".section-title": {
+      "padding-bottom": "1.5pt",
+      "border-bottom": "0.8pt solid #0e5484",
+      "font-size": "12.5pt",
+      "font-weight": "700",
+      "text-transform": "uppercase",
+      "page-break-after": "avoid",
+      "-fs-page-break-min-height": "2.6cm",
+      "color": "#0f4539"
+    },
+    ".summary": {
+      "margin-top": "4pt"
+    },
+    ".entry": {
+      "margin-top": "6pt",
+      "page-break-inside": "avoid"
+    },
+    ".entry-head": {
+      "display": "table",
+      "width": "100%",
+      "page-break-after": "avoid"
+    },
+    ".entry-main": {
+      "display": "table-cell",
+      "vertical-align": "top"
+    },
+    ".entry-dates": {
+      "display": "table-cell",
+      "vertical-align": "top",
+      "width": "1%",
+      "padding-left": "10pt",
+      "white-space": "nowrap",
+      "text-align": "right",
+      "font-size": "9.5pt",
+      "font-weight": "700"
+    },
+    ".entry-title": {
+      "font-size": "11pt",
+      "font-weight": "700",
+      "color": "#130810"
+    },
+    ".entry-link": {
+      "text-decoration": "underline",
+      "font-weight": "400"
+    },
+    ".entry-subtitle": {
+      "font-size": "10pt",
+      "font-style": "italic"
+    },
+    ".entry-description": {
+      "margin-top": "2pt"
+    },
+    ".entry-highlights": {
+      "margin-top": "2pt",
+      "font-size": "9.5pt"
+    },
+    ".list-items": {
+      "margin-top": "4pt"
+    },
+    ".skill": {
+      "margin-top": "1.5pt"
+    },
+    ".skill-name": {
+      "font-weight": "700",
+      "color": "#130810"
+    },
+    ".first": {
+      "margin-top": "5pt"
+    }
+  }
+}

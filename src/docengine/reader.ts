@@ -112,7 +112,7 @@ function num(value: number) {
   return Number.isInteger(rounded) ? String(rounded) : String(rounded);
 }
 
-/** presets: style presets by id ("classic" → its styles); a document may name one. */
+/** presets: style presets by id ("standard" → its styles); a document may name one. */
 export function readDoc(json: Json, mode: ReadMode, presets: PresetStyles = {}): ReadResult {
   const reader = new Reader(mode, presets);
   const doc = reader.root(json);

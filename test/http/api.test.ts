@@ -102,7 +102,7 @@ describe("docEngine API", () => {
     expect(rules.headers["content-type"]).toMatch(/text\/markdown/);
     expect(rules.text.length).toBeGreaterThan(100);
     const presets = await request(server).get("/api/v1/docs/presets").set(auth());
-    expect(presets.body.map((p: { id: string }) => p.id)).toEqual(["classic", "modern"]);
+    expect(presets.body.map((p: { id: string }) => p.id)).toEqual(["standard", "fresher", "awesome", "blue"]);
   });
 
   it("validates strictly and repairs leniently", async () => {
@@ -165,7 +165,7 @@ describe("resume rendering", () => {
   it("lists templates and serves the JSON schema", async () => {
     const { app: server } = app();
     const templates = await request(server).get("/api/v1/resumes/templates").set(auth());
-    expect(templates.body.map((t: { id: string }) => t.id)).toEqual(["classic", "modern"]);
+    expect(templates.body.map((t: { id: string }) => t.id)).toEqual(["standard", "fresher", "awesome", "blue"]);
     const schema = await request(server).get("/api/v1/resumes/schema").set(auth());
     expect(schema.headers["content-type"]).toMatch(/application\/schema\+json/);
   });
@@ -189,7 +189,7 @@ describe("resume rendering", () => {
     const missing = await request(server).post("/api/v1/resumes/render/pdf").set(auth()).send({});
     expect(missing.body.errors).toMatchObject({ data: "is required" });
     const res = await request(server).post("/api/v1/resumes/render/pdf").set(auth())
-      .send({ data: { basics: { fullName: "" } }, templateId: "classic" });
+      .send({ data: { basics: { fullName: "" } }, templateId: "standard" });
     expect(res.status).toBe(400);
     expect(res.body.errors).toMatchObject({ "data.basics.fullName": "is required" });
     const template = await request(server).post("/api/v1/resumes/render/pdf").set(auth())
@@ -199,7 +199,7 @@ describe("resume rendering", () => {
 
   it("converts form data to a document", async () => {
     const res = await request(app().app).post("/api/v1/resumes/document").set(auth()).send({ data: validResume(), pageSize: "LETTER" });
-    expect(res.body).toMatchObject({ schemaVersion: 3, document: "resume", preset: "classic", page: { size: "LETTER" } });
+    expect(res.body).toMatchObject({ schemaVersion: 3, document: "resume", preset: "standard", page: { size: "LETTER" } });
   });
 
   it("normalizes imported JSON in either format", async () => {

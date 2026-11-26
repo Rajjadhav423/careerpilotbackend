@@ -15,8 +15,8 @@ describe("PDF rendering", () => {
   });
   const engine = new DocEngine(new DocPresets(), renderer);
 
-  it("prints a resume in both templates to a one-page A4 PDF", async () => {
-    for (const template of ["classic", "modern"]) {
+  it("prints a resume in every template to a one-page A4 PDF", async () => {
+    for (const template of ["standard", "fresher", "awesome", "blue"]) {
       const doc = engine.require(resumeToDoc(template, "A4", validResume()), "STRICT");
       const pdf = await engine.toPdf(doc);
       expect(pdf.bytes.subarray(0, 5).toString()).toBe("%PDF-");
@@ -30,7 +30,7 @@ describe("PDF rendering", () => {
   });
 
   it("prints Letter pages", async () => {
-    const doc = engine.require(resumeToDoc("classic", "LETTER", validResume()), "STRICT");
+    const doc = engine.require(resumeToDoc("standard", "LETTER", validResume()), "STRICT");
     const loaded = await PDFDocument.load((await engine.toPdf(doc)).bytes);
     expect(Math.round(loaded.getPage(0).getSize().width)).toBe(612);
   });

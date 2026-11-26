@@ -17,7 +17,7 @@ const read = (json: unknown) => {
 describe("document → form", () => {
   it("round-trips a resume made from the form", () => {
     const original = validResume();
-    const form = docToResume(read(resumeToDoc("classic", "A4", original)));
+    const form = docToResume(read(resumeToDoc("standard", "A4", original)));
     expect(form.basics).toMatchObject({ fullName: "Priya Sharma", email: "priya@example.com" });
     expect(form.basics.links.map((l) => l.url)).toEqual(["https://github.com/priya"]);
     expect(form.sections.map((s) => [s.id, s.type])).toEqual([["summary", "text"], ["experience", "entries"], ["skills", "skills"]]);
@@ -71,15 +71,15 @@ describe("document → form", () => {
 
 describe("form → document with a base document", () => {
   it("keeps the base document's styles, page settings and section styles", () => {
-    const generated = resumeToDoc("modern", "LETTER", validResume());
+    const generated = resumeToDoc("standard", "LETTER", validResume());
     const base = {
-      schemaVersion: 3, document: "resume", preset: "classic",
+      schemaVersion: 3, document: "resume", preset: "standard",
       meta: { language: "en-IN" }, page: { size: "A4", margin: "10mm", maxPages: 2, pageNumbers: false },
       styles: { ".name": { color: "#aa0000" } },
       sections: [{ id: "summary", style: { "margin-top": "20pt" }, nodes: [] }],
     };
     const merged = mergeDocument(generated, base) as Record<string, any>;
-    expect(merged.preset).toBe("modern");
+    expect(merged.preset).toBe("standard");
     expect(merged.styles).toEqual({ ".name": { color: "#aa0000" } });
     expect(merged.page).toEqual({ size: "LETTER", margin: "10mm", maxPages: 2, pageNumbers: false });
     expect(merged.meta.language).toBe("en-IN");
